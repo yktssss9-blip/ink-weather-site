@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink Weather Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; --fg:#111111; --bg:#F1EFEA; --muted:#555555; --line:#BDB8AE; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#F1EFEA; --bg:#111111; --muted:#a1a1a6; --line:#3a3a3c; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.8 -apple-system, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  h2 { font-size:1.15rem; margin:32px 0 8px; padding-top:16px; border-top:1px solid var(--line); }
+  h3 { font-size:1rem; margin:20px 0 4px; }
+  p, li { margin:8px 0; }
+  .meta { color:var(--muted); font-size:.9rem; }
+  a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+<nav class="meta"><a href="./">Ink Weather</a> · <a href="../privacy.html" lang="ja">日本語</a></nav>
+<h1>Privacy Policy</h1>
+<p class="meta">Effective: December 8, 2026 / Last updated: December 19, 2026</p>
+<p>Ink Weather (the "App") is an iOS app that shows what to wear and whether you need an umbrella based on the weather. This policy explains how the App handles information. If this English version differs from the Japanese version, the Japanese version prevails.</p>
+
+<h2>1. Information we collect</h2>
+<p>The developer does not collect information that identifies you, such as your name, email address, or phone number.</p>
+<ul>
+  <li>There is no account registration or sign-in.</li>
+  <li>The App does not use any advertising, analytics, or tracking tools.</li>
+  <li>Only if you turn on Rain alerts or notifications for a trip place, the App sends the information needed to deliver notifications to the developer's server. If you turn on Sudden rain alerts (Ink Plus) within Rain alerts, the App also sends your approximate location. See "4. Information sent to the server for notifications". If both are off, no information for notifications is sent.</li>
+  <li>The App communicates with Apple and the Japan Meteorological Agency for weather and the rain radar. When showing rain outside Japan, it also communicates with the developer's server. See "5. Communication with external services".</li>
+</ul>
+
+<h2>2. Use of location</h2>
+<p>The App asks for permission to use your location to show the weather where you are.</p>
+<ul>
+  <li>Your location is used only to get the weather and to show the rain radar.</li>
+  <li>If you turn on Rain alerts, the App asks you to set location access to "Always" so it can alert you about rain where you move to. In that case, the App uses only your approximate location when you move a significant distance, and uses it on your device to refresh the weather. Your location is not sent to the developer's server, except when Sudden rain alerts are on, in which case your location, rounded to about 500 m, is sent to the server as described in 4-3.</li>
+  <li>If you don't allow location access, the App can't show the weather for your current location.</li>
+  <li>You can change location access at any time in the Settings app.</li>
+</ul>
+
+<h2>3. Information stored on your device</h2>
+<p>The following information is stored on your device:</p>
+<ul>
+  <li>App settings, such as cold sensitivity, how umbrellas are suggested, and the order of home screen cards</li>
+  <li>Places and dates for your trips, and the weather data the App has fetched</li>
+</ul>
+<p>To share information between the widgets and the App, the App uses a shared area on your device (App Group), which also stays on your device. This information is erased when you delete the App. However, places for which you turn on notifications are also sent to the server as described in section 4.</p>
+
+<h2>4. Information sent to the server for notifications</h2>
+<p>Notifications are delivered from a server that the developer runs on Cloudflare (Cloudflare, Inc.), through the Apple Push Notification service. Information sent to the server is not linked to your name or any account.</p>
+<h3>4-1. Rain alerts (only if turned on)</h3>
+<ul>
+  <li>Information sent: a random device ID created by the App, a per-device secret (the server stores only a transformed value), tokens for delivering notifications and Live Activities, the times rain starts and stops, and the text shown in notifications and Live Activities</li>
+  <li>Your location is not sent. Whether it will rain is decided on your device (except when Sudden rain alerts are also on; see 4-3).</li>
+  <li>When you turn this off, the information on the server is deleted. Information not updated for 30 days is also deleted automatically.</li>
+</ul>
+<h3>4-2. Notifications for trip places (only for places where you turn them on)</h3>
+<ul>
+  <li>Information sent: the device ID and secret (shared with 4-1), a token for delivering notifications, the name and location (latitude and longitude) of the places where notifications are on, the dates you're going, and your device's time zone</li>
+  <li>Locations are rounded to about 1 km before being sent. Only the places you register are sent, never your current location.</li>
+  <li>To check the forecast for the days you're going, the server sends the rounded locations to Apple WeatherKit.</li>
+  <li>Information for places whose dates have passed, whose notifications are off, or that you deleted is removed from the server. If a device no longer has any places with notifications on, its information (device ID and token) is deleted after 30 days.</li>
+</ul>
+<h3>4-3. Sudden rain alerts (Ink Plus; only if turned on)</h3>
+<ul>
+  <li>Information sent: the device ID and secret (shared with 4-1), a token for delivering notifications, your current location, your device's time zone, the expected rain times and when the App will alert you about them, the time the App last fetched the weather, and your setting for when to start showing alerts on the Lock Screen</li>
+  <li>Your current location is rounded to about 500 m before being sent. The server keeps only the latest one and no history of your movements.</li>
+  <li>To check for rain that wasn't in the forecast, the server regularly sends the rounded location to Apple WeatherKit (not between 10 p.m. and 6 a.m.). If the App hasn't fetched the weather for a long time, the server also uses this forecast to update the Rain alerts schedule.</li>
+  <li>When you turn this off, when Ink Plus ends, or when you turn off Rain alerts, the information on the server is deleted. Information not updated for 30 days is also deleted automatically.</li>
+</ul>
+<p>If you delete the App, the information on the server is also deleted automatically as described above. When communicating with the server, general information needed for communication (such as your IP address) is passed to Cloudflare.</p>
+
+<h2>5. Communication with external services</h2>
+<h3>5-1. Weather (Apple Weather)</h3>
+<p>To get weather forecasts, the App sends the location of a place to Apple WeatherKit. Apple states that it does not use this location to identify you. Apple's privacy policy applies to its handling.</p>
+<h3>5-2. Rain radar (Japan Meteorological Agency and Rainbow Weather)</h3>
+<p>To show the rain radar around Japan, the App downloads public data (map images) directly from the Japan Meteorological Agency website. The area of the map being shown and general information needed for communication (such as your IP address) are passed to the Japan Meteorological Agency. Maps are shown using Apple Maps.</p>
+<p>When you are outside Japan, or move the map outside Japan, the App gets rain images from Rainbow Weather (rainbow.ai) through the developer's server (run on Cloudflare). The area of the map being shown (image tile numbers) is passed to the developer's server and Rainbow Weather. Your latitude and longitude themselves are not sent. General information needed for communication (such as your IP address) is passed to Cloudflare and is also used to prevent large numbers of requests in a short time, but it is not passed to Rainbow Weather. The developer's server does not record which maps were shown. It keeps only the total number of images fetched each month and the information for app verification described below.</p>
+<p>The developer's server verifies that requests come from the genuine App using an Apple mechanism (App Attest). For this, the public part of a key the App creates on your device (the public key) and its identifier, along with a certificate issued by Apple, are sent to the developer's server. The server stores the public key and its identifier, the number of verifications, and the date and time of the last verification, and deletes them automatically if they aren't used for 90 days. This identifier is used only for this verification and is not linked to your name, your location, or the device ID in section 4. Nothing is sent unless you view rain outside Japan.</p>
+<h3>5-3. Purchases (Apple)</h3>
+<p>Ink Plus is purchased and managed through Apple's App Store. The developer does not receive your payment information.</p>
+
+<h2>6. Sharing with third parties</h2>
+<p>The developer does not sell or provide your information to third parties, except for the communication described in sections 4 and 5.</p>
+
+<h2>7. Children</h2>
+<p>The App can be used by people of any age. It does not collect information that identifies children.</p>
+
+<h2>8. Changes to this policy</h2>
+<p>If this policy changes, the change will be announced on this page. If you keep using the App after the change, you are considered to agree to the updated policy.</p>
+
+<h2>9. Contact</h2>
+<p>For questions about this policy, please see the <a href="support.html">Support page</a>.</p>
+</main>
+</body>
+</html>
